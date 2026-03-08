@@ -1,0 +1,18 @@
+# Virtual Environment (The heavy folder with all your installed packages)
+venv/
+env/
+ENV/
+
+# Python byte-code (Compiled files you don't need to share)
+__pycache__/
+*.py[cod]
+
+# Local Database (Your personal test data)
+db.sqlite3
+
+# Environment variables / Secrets
+.env
+
+# OS-specific files
+.DS_Store
+Thumbs.db

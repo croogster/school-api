@@ -4,17 +4,14 @@ from .models import Teacher, Course, Student
 class TeacherSerializer(serializers.ModelSerializer):
     class Meta:
         model = Teacher
-        fields = ['id', 'first_name', 'last_name', 'email', 'department']
+        fields = '__all__'
 
 class CourseSerializer(serializers.ModelSerializer):
-    # This allows you to see the list of teachers when viewing a course
-    teachers = TeacherSerializer(many=True, read_only=True)
-
     class Meta:
         model = Course
-        fields = ['id', 'name', 'course_code', 'description', 'credits', 'teachers']
+        fields = '__all__'
 
 class StudentSerializer(serializers.ModelSerializer):
     class Meta:
         model = Student
-        fields = ['id', 'first_name', 'last_name', 'email', 'enrollment_date', 'courses']
+        fields = '__all__'

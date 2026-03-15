@@ -78,10 +78,10 @@ const Teachers: React.FC = () => {
         <input
           type="text"
           placeholder="Courses IDs (comma separated)"
-          value={(formData.courses ?? []).join(',')}
+          value={(formData.courses ?? []).join(', ')}
           onChange={(e) => setFormData({
             ...formData,
-            courses: e.target.value.split(',').map(Number).filter(Boolean),
+            courses: e.target.value.split(',').map(s => Number(s.trim())).filter(n => !isNaN(n) && n > 0),
           })}
           className="border p-2 mr-2"
         />
